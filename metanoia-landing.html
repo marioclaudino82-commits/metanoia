@@ -295,6 +295,15 @@
   @keyframes fadeUp {
     to { opacity: 1; transform: translateY(0); }
   }
+
+  .cta-telegram-safe {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.6;
+    margin-bottom: 16px;
+    text-align: center;
+  }
+
 </style>
 </head>
 <body>
@@ -331,6 +340,18 @@
       Todos os dias, uma reflexão e um exercício simples — entregues diretamente no seu Telegram. Gratuito. Sem julgamentos.
     </p>
   </div>
+
+  <!-- CTA ACIMA DA DOBRA -->
+  <div class="cta-block fade-up" style="margin-top: 0; margin-bottom: 32px;">
+    <p class="cta-telegram-safe">100% gratuito e seguro. Funciona direto no Telegram<br>— sem propagandas, sem grupos barulhentos.</p>
+    <p class="cta-label">Começar agora — é gratuito</p>
+    <a class="cta-btn" href="https://t.me/Centelha_Metanoia_Bot" id="cta-top">
+      Iniciar minha jornada
+      <span class="cta-arrow">→</span>
+    </a>
+    <p class="cta-note">Abre no Telegram · 7 dias gratuitos · Sem cadastro</p>
+  </div>
+
 
   <div class="divider">
     <div class="divider-line"></div>
@@ -393,8 +414,11 @@
 
 <script>
   // Track CTA click (for future analytics if needed)
-  document.getElementById('cta-main').addEventListener('click', function() {
-    this.textContent = 'Abrindo Telegram...';
+  ['cta-main', 'cta-top'].forEach(function(id) {
+    var el = document.getElementById(id);
+    if (el) el.addEventListener('click', function() {
+      this.textContent = 'Abrindo Telegram...';
+    });
   });
 </script>
 
